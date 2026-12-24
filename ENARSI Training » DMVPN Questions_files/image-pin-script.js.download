@@ -1,0 +1,21 @@
+jQuery(document).ready(function ($) {
+    // Append pinned image container to the body with a close button
+    $('body').append(`
+        <div id="pinned-image">
+            <button id="close-pinned-image">×</button>
+            <img src="" alt="Pinned Image">
+        </div>
+    `);
+
+    // Handle the Pin button click
+    $('.pin-button').on('click', function () {
+        const imageUrl = $(this).siblings('img').attr('src');
+        $('#pinned-image img').attr('src', imageUrl);
+        $('#pinned-image').fadeIn();
+    });
+
+    // Handle the Close button click
+    $('#pinned-image').on('click', '#close-pinned-image', function () {
+        $('#pinned-image').fadeOut();
+    });
+});
